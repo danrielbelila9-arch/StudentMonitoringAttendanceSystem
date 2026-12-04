@@ -1,0 +1,813 @@
+
+/* =========================================
+   STUDENT MANAGEMENT SYSTEM
+   MAIN STYLESHEET
+========================================= */
+
+/* COLOR VARIABLES */
+:root {
+    --green: #176b50;
+    --dark: #143d32;
+    --bg: #f3f7f5;
+    --line: #dfe8e3;
+    --white: #ffffff;
+    --text: #20332c;
+    --muted: #718078;
+    --danger: #b33d3d;
+    --secondary: #64756c;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 Arial, sans-serif;
+}
+
+/* LINKS */
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* TOP NAVIGATION */
+.topbar {
+    background: var(--dark);
+    color: var(--white);
+    padding: 15px max(20px, calc((100% - 1100px) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    color: var(--white);
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 18px;
+    min-height: 75vh;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 18px #173b2b08;
+}
+
+/* GRID LAYOUT */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(210px, 1fr)
+    );
+    gap: 16px;
+}
+
+/* STATISTICS */
+.stat {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* HEADINGS */
+h1,
+h2,
+h3 {
+    color: var(--dark);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+/* FORM LABELS */
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 5px;
+}
+
+/* INPUTS */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd8d0;
+    border-radius: 8px;
+    font: inherit;
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #176b501a;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* BUTTONS */
+button,
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: #10543e;
+    color: var(--white);
+    text-decoration: none;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* SECONDARY BUTTON */
+.btn.secondary,
+button.secondary {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.btn.secondary:hover,
+button.secondary:hover {
+    background: #4d5e55;
+}
+
+/* DANGER BUTTON */
+.btn.danger,
+button.danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn.danger:hover,
+button.danger:hover {
+    background: #922b2b;
+}
+
+/* BACK BUTTON */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    align-items: center;
+}
+
+/* INLINE FORMS */
+form.inline {
+    display: inline;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+th {
+    background: #edf4f0;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+/* TABLE SCROLL */
+.table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* ALERT MESSAGES */
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #e6f5eb;
+    color: #145b37;
+}
+
+.alert.error {
+    background: #ffeded;
+    color: #922b2b;
+}
+
+/* STATUS BADGES */
+.badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #e5f1eb;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge.Late {
+    background: #fff0d4;
+    color: #885700;
+}
+
+.badge.Absent {
+    background: #ffe3e3;
+    color: #922b2b;
+}
+
+/* TEXT UTILITIES */
+.center {
+    text-align: center;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* QR CODE */
+.qr {
+    max-width: 260px;
+    margin: 15px auto;
+    display: block;
+}
+
+/* SMALL FORMS */
+.form-small {
+    max-width: 480px;
+    margin: 35px auto;
+}
+
+/* QR SCANNER */
+#reader {
+    max-width: 520px;
+    margin: 15px auto;
+    width: 100%;
+}
+
+#reader video {
+    max-width: 100%;
+}
+
+video {
+    max-width: 100%;
+}
+
+.scan-result {
+    padding: 12px;
+    border-radius: 8px;
+    background: #edf4f0;
+    margin-top: 12px;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .topbar nav {
+        gap: 12px;
+    }
+
+    .container {
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .actions .btn,
+    .actions button {
+        min-height: 42px;
+    }
+
+    .stat {
+        font-size: 26px;
+    }
+
+    .form-small {
+        margin: 20px auto;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   STUDENT ATTENDANCE MANAGEMENT SYSTEM
+========================================= */
+
+/* Tablet Devices */
+@media screen and (max-width: 1024px) {
+
+    .container {
+        width: 92%;
+        max-width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+}
+
+/* Mobile Devices */
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .topbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .container {
+        width: 94%;
+        padding: 15px 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 16px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .actions .btn,
+    .actions button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    .qr {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .form-small {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    button,
+    .btn {
+        min-height: 44px;
+    }
+
+}
+
+/* Small Mobile Devices */
+@media screen and (max-width: 480px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .topbar {
+        padding: 12px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .qr img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .footer {
+        font-size: 12px;
+        text-align: center;
+        padding: 15px;
+    }
+
+}
+
+/* Print QR Code */
+@media print {
+
+    .topbar,
+    .footer,
+    .actions,
+    button {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .card {
+        border: none;
+        box-shadow: none;
+    }
+
+    #qrcode {
+        display: flex;
+        justify-content: center;
+    }
+
+}
+
+/* PROFILE PAGE */
+
+.profile-picture {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e5ece7;
+}
+
+.profile-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #e5ece7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    color: #176b50;
+    font-size: 55px;
+}
+
+@media screen and (max-width: 768px) {
+
+    .topbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .topbar nav a {
+        font-size: 13px;
+    }
+
+    .form-small {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
+
+/* =====================================
+   QR SCAN SUCCESS ANIMATION
+===================================== */
+
+.success-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.success-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-box {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+
+    transform: scale(0.7);
+    transition: transform 0.35s ease;
+}
+
+.success-modal.show .success-box {
+    transform: scale(1);
+    animation: successPop 0.4s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 15px;
+    animation: successBounce 0.5s ease;
+}
+
+.success-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.success-check {
+    stroke-dasharray: 70;
+    stroke-dashoffset: 70;
+    animation: drawCheck 0.6s 0.2s ease forwards;
+}
+
+@keyframes drawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes successBounce {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-box h2 {
+    color: #16a36a;
+    margin-bottom: 8px;
+}
+
+.success-box p {
+    color: #64756c;
+}
+
+.success-details {
+    background: #f3f7f5;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.success-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    color: #20332c;
+    font-size: 14px;
+}
+
+.success-status {
+    color: #16a36a;
+    font-weight: bold;
+}
+
+.success-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #176b50;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.success-button:hover {
+    background: #124d3b;
+}
+
+.success-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: none;
+    color: #718078;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 480px) {
+
+    .success-box {
+        padding: 30px 18px;
+    }
+
+    .success-icon {
+        width: 85px;
+        height: 85px;
+    }
+
+}

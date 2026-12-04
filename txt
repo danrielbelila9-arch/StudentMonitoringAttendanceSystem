@@ -1,0 +1,14 @@
+<?php
+require 'config.php'; require 'includes/functions.php';
+$count=(int)$pdo->query("SELECT COUNT(*) FROM users WHERE role='admin'")->fetchColumn();
+if($count>0){exit('Admin account already exists. Delete setup_admin.php for security. <a href="login.php">Login</a>');}
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$name=trim($_POST['name']??'');$email=trim($_POST['email']??'');$pass=$_POST['password']??'';
+ if($name===''||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($pass)<8)$error='Punan nang tama ang lahat. Minimum 8 characters ang password.';
+ else{$q=$pdo->prepare("INSERT INTO users(full_name,email,password_hash,role) VALUES(?,?,?,'admin')");
+ try{$q->execute([$name,$email,password_hash($pass,PASSWORD_DEFAULT)]);flash('Admin account created. Mag-login na.');redirect('login.php');}catch(PDOException $e){$error='Hindi nagawa ang account. Baka ginagamit na ang email.';}}
+}
+$page_title='Create Admin';$asset_prefix='';require 'includes/header.php';?>
+<div class="card form-small"><h1>Initial Admin Setup</h1><p class="muted">Gumawa ng unang teacher/admin account.</p><?php if($error):?><div class="alert error"><?=h($error)?></div><?php endif;?>
+<form method="post"><?=csrf_field()?><label>Full name</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Password (minimum 8)</label><input type="password" name="password" minlength="8" required><div class="actions"><button>Create Admin</button></div></form></div>
+<?php require 'includes/footer.php';?>
